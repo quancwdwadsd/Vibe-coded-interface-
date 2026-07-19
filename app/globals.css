@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --muted-subtle: rgba(255, 255, 255, 0.4);
+  --muted-faint: rgba(255, 255, 255, 0.3);
+  --muted-soft: rgba(255, 255, 255, 0.5);
+  --muted-body: rgba(255, 255, 255, 0.7);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-faint: rgba(255, 255, 255, 0.15);
+  --surface-glass: rgba(0, 0, 0, 0.3);
+  --surface-tab-inactive: rgba(0, 0, 0, 0.4);
+  --surface-tab-hover: rgba(0, 0, 0, 0.6);
+  --surface-tab-active: rgba(255, 255, 255, 0.95);
+  --surface-tab-active-text: #0a0a0a;
+  --overlay-media: rgba(0, 0, 0, 0.4);
+  --progress-fill: rgba(255, 255, 255, 0.6);
+  --cursor-dot: rgba(255, 255, 255, 0.8);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-muted-faint: var(--muted-faint);
+  --color-muted-soft: var(--muted-soft);
+  --color-muted-body: var(--muted-body);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-faint: var(--border-faint);
+  --color-surface-glass: var(--surface-glass);
+  --color-surface-tab-inactive: var(--surface-tab-inactive);
+  --color-surface-tab-hover: var(--surface-tab-hover);
+  --color-surface-tab-active: var(--surface-tab-active);
+  --color-surface-tab-active-text: var(--surface-tab-active-text);
+  --color-overlay-media: var(--overlay-media);
+  --color-progress-fill: var(--progress-fill);
+  --color-cursor-dot: var(--cursor-dot);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+body.vista-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+@keyframes vista-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes vista-tab-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vista-scroll-indicator {
+  animation: vista-float 2.5s ease-in-out infinite;
+}
+
+.vista-grain {
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+.vista-vignette {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.vista-content-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vista-content-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vista-gallery-item {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vista-gallery-item.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.vista-gallery-item:hover .vista-gallery-img {
+  transform: scale(1.05);
+}
+
+.vista-gallery-item:hover .vista-gallery-overlay {
+  opacity: 1;
+}
+
+.vista-gallery-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vista-gallery-overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.vista-tab-panel {
+  display: none;
+}
+
+.vista-tab-panel.active {
+  display: block;
+  animation: vista-tab-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vista-scroll-indicator,
+  .vista-content-reveal,
+  .vista-gallery-item,
+  .vista-gallery-img,
+  .vista-gallery-overlay,
+  .vista-tab-panel.active {
+    animation: none;
+    transition: none;
+  }
+
+  .vista-content-reveal,
+  .vista-gallery-item {
+    opacity: 1;
+    transform: none;
+  }
 }
