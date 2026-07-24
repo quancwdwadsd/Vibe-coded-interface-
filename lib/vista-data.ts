@@ -210,28 +210,6 @@ export const vistaMainGallery: VistaGalleryItem[] = [
 // ── GALLERY: VIDEO TAB ──────────────────────────────────────
 export const vistaVideoGallery: VistaGalleryItem[] = [
   {
-    id: 'video-tidal',
-    type: 'video',
-    src: '/media/1784137946387_6590310118843782991_6590310118843782991.mp4',
-    poster:
-      '/media/1784137949156_6590310118843782991_6590310118843782991_fba4c410f022300b94d9254290fa5d30.jpg',
-    alt: 'Video hoạt động cũ 1',
-    category: 'Kỷ niệm',
-    title: 'Video cũ 1',
-    aspect: 'aspect-[16/9]',
-  },
-  {
-    id: 'video-cascade',
-    type: 'video',
-    src: '/media/1784137946480_6590310118843782991_6590310118843782991.mp4',
-    poster:
-      '/media/1784137949242_6590310118843782991_6590310118843782991_d72405a67b610dbf12532c2850f4f30a.jpg',
-    alt: 'Video hoạt động cũ 2',
-    category: 'Kỷ niệm',
-    title: 'Video cũ 2',
-    aspect: 'aspect-[16/9]',
-  },
-  {
     id: 'video-stream',
     type: 'video',
     src: '/media/1784137946564_6590310118843782991_6590310118843782991.mp4',
