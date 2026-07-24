@@ -43,8 +43,8 @@ const sampleMediaContent: MediaContentCollection = {
     src: 'https://images.unsplash.com/photo-1682687982501-1e58ab814714?q=80&w=1280&auto=format&fit=crop',
     background:
       'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&auto=format&fit=crop',
-    title: 'Dynamic Image Showcase',
-    date: 'Underwater Adventure',
+    title: 'Đội 5', // <-- Sửa nội dung chữ "Dynamic Image Showcase" ở đây
+    date: 'Phero Quý - Dũng Cảm', // <-- Sửa chữ "UNDERWATER ADVENTURE" ở đây
     scrollToExpand: 'Scroll to Expand Demo',
     about: {
       overview:
@@ -202,22 +202,20 @@ const ScrollExpansionHeroDemo = () => {
       <div className="fixed top-4 right-4 z-50 flex gap-2">
         <button
           onClick={() => setMediaType('video')}
-          className={`px-4 py-2 rounded-lg ${
-            mediaType === 'video'
+          className={`px-4 py-2 rounded-lg ${mediaType === 'video'
               ? 'bg-white text-black'
               : 'bg-black/50 text-white border border-white/30'
-          }`}
+            }`}
         >
           Video
         </button>
 
         <button
           onClick={() => setMediaType('image')}
-          className={`px-4 py-2 rounded-lg ${
-            mediaType === 'image'
+          className={`px-4 py-2 rounded-lg ${mediaType === 'image'
               ? 'bg-white text-black'
               : 'bg-black/50 text-white border border-white/30'
-          }`}
+            }`}
         >
           Image
         </button>

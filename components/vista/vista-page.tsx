@@ -294,7 +294,7 @@ export function VistaPage() {
         alt={hero.title}
         fill
         priority
-        sizes="100vw"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className="object-cover"
         onError={() => setHeroMediaError(true)}
       />
@@ -432,10 +432,10 @@ export function VistaPage() {
             className={`vista-content-reveal mb-16 md:mb-24 ${contentRevealed ? 'visible' : ''}`}
           >
             <p className="mb-6 text-xs font-light tracking-[0.3em] text-muted-subtle uppercase">
-              About This Experience
+              ABOUT MY TEAM
             </p>
             <h2 className="mb-8 font-serif text-3xl leading-tight font-light text-foreground md:text-5xl lg:text-6xl">
-              An immersive journey through visual storytelling
+              Đội Phero Quý
             </h2>
           </div>
 
@@ -443,12 +443,9 @@ export function VistaPage() {
             className={`vista-content-reveal mb-16 md:mb-24 ${contentRevealed ? 'visible' : ''}`}
           >
             <p className="max-w-3xl text-base leading-relaxed font-light text-muted-body md:text-lg">
-              This is a demonstration of scroll-driven media expansion. As you
-              scroll, the media expands to fill the screen, creating an
-              immersive experience. This technique is perfect for showcasing
-              photography, video content, and visual narratives in a modern,
-              interactive way that captures attention and guides the viewer
-              through a curated journey.
+              Đội Phero Quý là nơi quy tụ những người trẻ cùng chung một đức tin, một tinh thần phục vụ và một trái tim luôn hướng về Chúa. Với khẩu hiệu "Dũng Cảm", mỗi thành viên luôn sẵn sàng vượt qua thử thách, đồng hành cùng nhau và sống hết mình trong mọi hoạt động.
+
+              Hưởng ứng chủ đề năm mục vụ "Anh em là môn đệ thừa sai", đội Phero Quý mong muốn trở thành những người môn đệ biết ra đi, biết yêu thương và biết lan tỏa Tin Mừng bằng chính đời sống của mình. Chúng mình tin rằng, với đức tin, lòng can đảm và tinh thần hiệp nhất, mỗi bước chân đều có thể trở thành một hành trình truyền giáo.
             </p>
           </div>
 
@@ -465,7 +462,7 @@ export function VistaPage() {
           >
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
               <p className="text-xs tracking-wider text-muted-faint uppercase">
-                Vista Visual Gallery
+                Team 5 gallery
               </p>
               <p className="text-xs text-muted-faint">Built with care</p>
             </div>
